@@ -1,43 +1,48 @@
-# Neovim Scheme Changer Script
+# scheme
 
-This is a bash script designed to modify the `colorscheme` and `set background` settings in your `nvim` configuration file (`init.vim`).
+A bash script to update the `colorscheme` and `set background` settings in a Neovim `init.vim` configuration file from the command line.
 
 ## Prerequisites
 
-- Neovim installed and configured.
-- Bash shell environment.
-- Sudo privileges (for installation script).
+- Neovim configured with an `init.vim` file (default: `~/.config/nvim/init.vim`).
+- Bash.
+- GNU `sed` (`sed -i` without a backup suffix).
+- Root (`sudo`) privileges to run the installation script.
 
-## Install
+## Installation
+
+Install `scheme` to `/usr/local/bin/scheme`:
 
 ```bash
 sudo ./INSTALL
 ```
 
-## Usage
+You can also run `./scheme.sh` directly without installing.
 
-To change the `colorscheme`:
+## Quick Start
+
+Change the colorscheme:
 
 ```bash
 scheme zenburn
 ```
 
-To change the `set background`:
+Change the background (`--light` or `--dark`):
 
 ```bash
 scheme --dark
+scheme --light
 ```
 
-To change both the `colorscheme` and `set background`:
+Change both at once (in either order):
 
 ```bash
 scheme zenburn --dark
 ```
 
-## Notes
+## Components
 
-The script assumes that the `init.vim` file is located at `~/.config/nvim/init.vim`. If the location is different, please modify the `CONFIG_PATH` and `INIT_FILE` variables in the script accordingly.
+- `scheme.sh` — Main script that parses arguments and updates existing `colorscheme` and `set background=` lines in `~/.config/nvim/init.vim` in place. Edit `CONFIG_PATH` and `INIT_FILE` at the top of the script to target a different path.
+- `INSTALL` — Installs `scheme.sh` to `/usr/local/bin/scheme`, backing up any existing installation to `/usr/local/bin/scheme.bak`.
 
-## License
-
-Creative Commons Zero v1.0 Universal
+See `USAGE.md` for full command reference, behaviour details, and troubleshooting.
